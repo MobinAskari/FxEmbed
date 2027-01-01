@@ -1,7 +1,7 @@
-/* Types for various Twitter API objects.
-   Note that a lot of these are not actually complete types. Many unused values may be missing.*/
+/* export types for various Twitter API objects.
+   Note that a lot of these are not actually complete export types. Many unused values may be missing.*/
 
-type TimelineContent = {
+export type TimelineContent = {
   item?: {
     content?: {
       tombstone?: {
@@ -15,12 +15,12 @@ type TimelineContent = {
   };
 };
 
-type TwitterAPIError = {
+export type TwitterAPIError = {
   code: number;
   message: string;
 };
 
-type TimelineBlobPartial = {
+export type TimelineBlobPartial = {
   globalObjects: {
     tweets: {
       [tweetId: string]: TweetPartial;
@@ -36,19 +36,19 @@ type TimelineBlobPartial = {
   guestToken?: string;
 };
 
-type TweetMediaSize = {
+export type TweetMediaSize = {
   w: number;
   h: number;
   resize: 'crop' | 'fit';
 };
 
-type TweetMediaVariant = {
+export type TweetMediaVariant = {
   bitrate: number;
-  content_type: string;
+  content_export type: string;
   url: string;
 };
 
-type TcoExpansion = {
+export type TcoExpansion = {
   display_url: string;
   expanded_url: string;
   indices: [number, number];
@@ -56,7 +56,7 @@ type TcoExpansion = {
 };
 
 /** Bio / profile description entity map (REST `entities.description` and GraphQL `profile_bio.entities.description`). */
-type UserProfileBioDescriptionEntities = {
+export type UserProfileBioDescriptionEntities = {
   urls?: TcoExpansion[];
   hashtags?: { indices: [number, number]; text: string }[];
   symbols?: { indices: [number, number]; text: string }[];
@@ -68,7 +68,7 @@ type UserProfileBioDescriptionEntities = {
   }[];
 };
 
-type TweetMedia = {
+export type TweetMedia = {
   additional_media_info: {
     monetizable: boolean;
     source_user?: { user_results: { result: GraphQLUser } };
@@ -81,7 +81,7 @@ type TweetMedia = {
   ext_alt_text?: string;
   features?: {
     all?: {
-      tags?: { name: string; screen_name: string; type: string; user_id: string }[];
+      tags?: { name: string; screen_name: string; export type: string; user_id: string }[];
     };
   };
   id_str: string;
@@ -96,7 +96,7 @@ type TweetMedia = {
     medium: TweetMediaSize;
     small: TweetMediaSize;
   };
-  type: 'photo' | 'video' | 'animated_gif';
+  export type: 'photo' | 'video' | 'animated_gif';
   url: string;
   video_info?: {
     aspect_ratio: [number, number];
@@ -105,13 +105,13 @@ type TweetMedia = {
   };
 };
 
-type CardValue = {
-  type: 'BOOLEAN' | 'STRING';
+export type CardValue = {
+  export type: 'BOOLEAN' | 'STRING';
   boolean_value: boolean;
   string_value: string;
 };
 
-type TweetCardBindingValues = {
+export type TweetCardBindingValues = {
   card_url: CardValue;
   choice1_count?: CardValue;
   choice2_count?: CardValue;
@@ -131,12 +131,12 @@ type TweetCardBindingValues = {
   title?: CardValue;
 };
 
-type TweetCard = {
+export type TweetCard = {
   binding_values: TweetCardBindingValues;
   name: string;
 };
 
-type TweetEntities = {
+export type TweetEntities = {
   urls?: TcoExpansion[];
   media?: TweetMedia[];
 };
@@ -144,12 +144,12 @@ type TweetEntities = {
 /* TODO: Are there more states for ext_views?
    Legacy Tweets use Enabled but have no count, while newer tweets have EnabledWithCount
    and count is populated with a string. */
-type ExtViews = {
+export type ExtViews = {
   state: 'Enabled' | 'EnabledWithCount';
   count?: string;
 };
 
-type TweetPartial = {
+export type TweetPartial = {
   card?: TweetCard;
   conversation_id_str: string;
   created_at: string; // date string
@@ -177,7 +177,7 @@ type TweetPartial = {
   user?: UserPartial;
 };
 
-type UserPartial = {
+export type UserPartial = {
   id_str: string;
   name: string;
   screen_name: string;
@@ -188,7 +188,7 @@ type UserPartial = {
   };
 };
 
-type MediaPlaceholderColor = {
+export type MediaPlaceholderColor = {
   rgb: {
     red: number;
     green: number;
@@ -196,7 +196,7 @@ type MediaPlaceholderColor = {
   };
 };
 
-type TranslationPartial = {
+export type TranslationPartial = {
   id_str: string;
   translationState: 'Success'; // TODO: figure out other values
   sourceLanguage: string;
@@ -207,14 +207,14 @@ type TranslationPartial = {
   entities: TweetEntities;
 };
 
-type GraphQLUserUnavailable = {
-  __typename: 'UserUnavailable';
+export type GraphQLUserUnavailable = {
+  __export typename: 'UserUnavailable';
   message?: string;
   unavailable_reason?: string;
   reason?: string;
 };
 
-type GraphQLUserResponse = {
+export type GraphQLUserResponse = {
   data: {
     user: {
       rest_id?: string;
@@ -223,7 +223,7 @@ type GraphQLUserResponse = {
   };
 };
 
-type UserResultByScreenNameQueryResponse = {
+export type UserResultByScreenNameQueryResponse = {
   data: {
     user_result: {
       result: GraphQLUser;
@@ -231,7 +231,7 @@ type UserResultByScreenNameQueryResponse = {
   };
 };
 
-type UserResultByScreenNameResponse = {
+export type UserResultByScreenNameResponse = {
   data: {
     user_results: {
       rest_id?: string;
@@ -240,8 +240,8 @@ type UserResultByScreenNameResponse = {
   };
 };
 
-type GraphQLUser = {
-  __typename: 'User';
+export type GraphQLUser = {
+  __export typename: 'User';
   id: string; // "VXNlcjo3ODMyMTQ="
   rest_id: string; // "783214",
   action_counts: {
@@ -255,7 +255,7 @@ type GraphQLUser = {
       description?: string; // "United States government organization"
       url?: {
         url?: string; // "https://help.twitter.com/rules-and-policies/state-affiliated"
-        urlType: string; // "DeepLink"
+        urlexport type: string; // "DeepLink"
       };
     };
   };
@@ -310,14 +310,14 @@ type GraphQLUser = {
     possibly_sensitive: boolean; // false,
     profile_banner_url: string; // "https://pbs.twimg.com/profile_banners/783214/1646075315",
     profile_image_url_https?: string; // "https://pbs.twimg.com/profile_images/1488548719062654976/u6qfBBkF_normal.jpg",
-    profile_interstitial_type: string; // "",
+    profile_interstitial_export type: string; // "",
     protected?: boolean; // false
     screen_name: string; // "Twitter",
     statuses_count: number; // 15047
-    translator_type: string; // "regular"
+    translator_export type: string; // "regular"
     want_retweets: boolean; // false
     verified?: boolean; // false
-    verified_type?: 'Business' | 'Government';
+    verified_export type?: 'Business' | 'Government';
     withheld_in_countries: string[];
   };
   legacy_extended_profile: {
@@ -349,7 +349,7 @@ type GraphQLUser = {
   };
   professional: {
     rest_id: string; // "1503055759638159366",
-    professional_type: string; // "Creator",
+    professional_export type: string; // "Creator",
     category: [
       {
         id: number; // 354,
@@ -382,7 +382,7 @@ type GraphQLUser = {
   verification?: {
     is_blue_verified?: boolean; // false,
     verified: boolean; // false
-    verified_type?: 'Business' | 'Government' | null;
+    verified_export type?: 'Business' | 'Government' | null;
   };
   verification_info: {
     is_identity_verified: boolean; // false,
@@ -392,7 +392,7 @@ type GraphQLUser = {
           from_index: number; // 98,
           ref: {
             url: string; // "https://help.twitter.com/managing-your-account/about-twitter-verified-accounts",
-            url_type: string; // "ExternalUrl"
+            url_export type: string; // "ExternalUrl"
           };
           to_index: number; // 108
         }[];
@@ -404,7 +404,7 @@ type GraphQLUser = {
   user_seed_tweet_count: number; // 0
 };
 
-type GraphQLTwitterStatusLegacy = {
+export type GraphQLTwitterStatusLegacy = {
   id_str: string; // "1674824189176590336"
   created_at: string; // "Tue Sep 14 20:00:00 +0000 2021"
   display_text_range: [number, number]; // [20, 67]
@@ -447,7 +447,7 @@ type GraphQLTwitterStatusLegacy = {
       id_str: string; // "1674824189176590336"
       indices: [number, number]; // [number, number]
       media_url_https: string; // "https://pbs.twimg.com/media/FAKESCREENSHOT.jpg" With videos appears to be the thumbnail
-      type: string; // "photo" Seems to be photo even with videos
+      export type: string; // "photo" Seems to be photo even with videos
     }[];
     user_mentions: MentionEntity[];
     urls: TcoExpansion[];
@@ -459,35 +459,35 @@ type GraphQLTwitterStatusLegacy = {
   };
 };
 
-type TagEntity = {
+export type TagEntity = {
   indices: [number, number];
   text: string;
 };
 
-type MentionEntity = {
+export type MentionEntity = {
   indices: [number, number];
   name: string;
   screen_name: string;
   id_str: string;
 };
 
-type InlineMedia = {
+export type InlineMedia = {
   index: number;
   media_id: string;
 };
 
-type BirdwatchEntity = {
+export type BirdwatchEntity = {
   fromIndex: number; // 119
   toIndex: number; // 154
   ref: {
-    type: 'TimelineUrl';
+    export type: 'TimelineUrl';
     url: string; // https://t.co/jxvVatCVCz
-    urlType: 'ExternalUrl';
+    urlexport type: 'ExternalUrl';
   };
 };
 
 /** Inline Grok translation when `x-twitter-client-language` matches destination. */
-type GrokTranslatedPostWithAvailability = {
+export type GrokTranslatedPostWithAvailability = {
   is_available: boolean;
   data?: {
     destination_language: string;
@@ -498,10 +498,10 @@ type GrokTranslatedPostWithAvailability = {
   };
 };
 
-type GraphQLTwitterStatus = {
+export type GraphQLTwitterStatus = {
   // Workaround
   result: GraphQLTwitterStatus;
-  __typename: 'Tweet' | 'TweetWithVisibilityResults' | 'TweetUnavailable';
+  __export typename: 'Tweet' | 'TweetWithVisibilityResults' | 'TweetUnavailable';
   reason: string; // used for errors
   rest_id: string; // "1674824189176590336",
   has_birdwatch_notes: boolean;
@@ -591,7 +591,7 @@ type GraphQLTwitterStatus = {
           richtext_tags: {
             from_index: number;
             to_index: number;
-            richtext_types: string[];
+            richtext_export types: string[];
           }[];
         };
         text: string;
@@ -604,7 +604,7 @@ type GraphQLTwitterStatus = {
   };
   community_results?: {
     result?: {
-      __typename: 'Community';
+      __export typename: 'Community';
       id_str: string;
     };
   };
@@ -617,7 +617,7 @@ type GraphQLTwitterStatus = {
   author_community_relationship?: {
     community_results?: {
       result?: {
-        __typename: 'Community';
+        __export typename: 'Community';
         id_str: string;
         name: string;
         description: string;
@@ -648,12 +648,12 @@ type GraphQLTwitterStatus = {
   };
 };
 
-type GraphQLTweetWithVisibilityResults = {
-  __typename: 'TweetWithVisibilityResults';
+export type GraphQLTweetWithVisibilityResults = {
+  __export typename: 'TweetWithVisibilityResults';
   tweet: GraphQLTwitterStatus;
 };
 
-type GraphQLTwitterCard = {
+export type GraphQLTwitterCard = {
   rest_id?: string; // "card://1674824189176590336",
   /** Present on TweetDetail / TweetResultByRestId for link preview cards (e.g. `summary_large_image`). */
   name?: string;
@@ -692,20 +692,20 @@ type GraphQLTwitterCard = {
       value:
         | {
             string_value: string; // "Option text"
-            type: 'STRING';
+            export type: 'STRING';
           }
         | {
             boolean_value: boolean; // true
-            type: 'BOOLEAN';
+            export type: 'BOOLEAN';
           };
     }[];
   };
 };
 
-type TweetTombstone = {
-  __typename: 'TweetTombstone';
+export type TweetTombstone = {
+  __export typename: 'TweetTombstone';
   tombstone: {
-    __typename: 'TextTombstone';
+    __export typename: 'TextTombstone';
     text: {
       rtl: boolean; // false;
       text: string; // "You’re unable to view this Tweet because this account owner limits who can view their Tweets. Learn more"
@@ -719,96 +719,96 @@ type TweetTombstone = {
   };
 };
 
-type GraphQLTimelineTweet = {
+export type GraphQLTimelineTweet = {
   item: 'TimelineTweet';
-  __typename: 'TimelineTweet';
+  __export typename: 'TimelineTweet';
   tweet_results: {
     result: GraphQLTwitterStatus | TweetTombstone | GraphQLTweetWithVisibilityResults;
   };
 };
 
-type GraphQLTimelineCursor = {
-  cursorType?: 'Top' | 'Bottom' | 'ShowMoreThreadsPrompt' | 'ShowMore';
-  cursor_type?: 'Top' | 'Bottom' | 'ShowMoreThreadsPrompt' | 'ShowMore';
-  itemType?: 'TimelineTimelineCursor';
+export type GraphQLTimelineCursor = {
+  cursorexport type?: 'Top' | 'Bottom' | 'ShowMoreThreadsPrompt' | 'ShowMore';
+  cursor_export type?: 'Top' | 'Bottom' | 'ShowMoreThreadsPrompt' | 'ShowMore';
+  itemexport type?: 'TimelineTimelineCursor';
   value: string;
-  __typename: 'TimelineTimelineCursor';
+  __export typename: 'TimelineTimelineCursor';
 };
 
-interface GraphQLBaseTimeline {
-  entryType: string;
-  __typename: string;
+export interface GraphQLBaseTimeline {
+  entryexport type: string;
+  __export typename: string;
 }
 
-type GraphQLTimelineItem = GraphQLBaseTimeline & {
-  entryType?: 'TimelineTimelineItem';
-  __typename: 'TimelineTimelineItem';
+export type GraphQLTimelineItem = GraphQLBaseTimeline & {
+  entryexport type?: 'TimelineTimelineItem';
+  __export typename: 'TimelineTimelineItem';
   itemContent?: GraphQLTimelineTweet | GraphQLTimelineCursor;
   content?: GraphQLTimelineTweet | GraphQLTimelineCursor;
 };
 
-type GraphQLTimelineModule = GraphQLBaseTimeline & {
-  entryType: 'TimelineTimelineModule';
-  __typename: 'TimelineTimelineModule';
+export type GraphQLTimelineModule = GraphQLBaseTimeline & {
+  entryexport type: 'TimelineTimelineModule';
+  __export typename: 'TimelineTimelineModule';
   items: {
     entryId: `conversationthread-${number}-tweet-${number}`;
     item: GraphQLTimelineItem;
   }[];
 };
 
-type GraphQLTimelineTweetEntry = {
+export type GraphQLTimelineTweetEntry = {
   /** The entryID contains the tweet ID */
   entryId: `tweet-${number}`; // "tweet-1674824189176590336"
   sortIndex: string;
   content: GraphQLTimelineItem;
 };
 
-type GraphQLModuleTweetEntry = {
+export type GraphQLModuleTweetEntry = {
   /** The entryID contains the tweet ID */
   sortIndex: string;
   item: GraphQLTimelineItem | GraphQLTimelineModule;
 };
 
-type GraphQLConversationThread = {
+export type GraphQLConversationThread = {
   entryId: `conversationthread-${number}`; // "conversationthread-1674824189176590336"
   sortIndex: string;
   content: GraphQLTimelineModule;
 };
 
-type GraphQLTimelineEntry = GraphQLTimelineTweetEntry | GraphQLConversationThread | unknown;
+export type GraphQLTimelineEntry = GraphQLTimelineTweetEntry | GraphQLConversationThread | unknown;
 
-type TimelineInstruction =
+export type TimelineInstruction =
   | TimelineAddEntriesInstruction
   | TimelineTerminateTimelineInstruction
   | TimelineAddModulesInstruction
   | TimelineReplaceEntryInstruction;
 
-type TimelineReplaceEntryInstruction = {
-  type?: 'TimelineReplaceEntry';
-  __typename?: 'TimelineReplaceEntry';
+export type TimelineReplaceEntryInstruction = {
+  export type?: 'TimelineReplaceEntry';
+  __export typename?: 'TimelineReplaceEntry';
   entry?: {
     content?: GraphQLTimelineCursor;
   };
 };
 
-type TimelineAddEntriesInstruction = {
-  type?: 'TimelineAddEntries';
-  __typename?: 'TimelineAddEntries';
+export type TimelineAddEntriesInstruction = {
+  export type?: 'TimelineAddEntries';
+  __export typename?: 'TimelineAddEntries';
   entries: GraphQLTimelineEntry[];
 };
 
-type TimelineAddModulesInstruction = {
-  type?: 'TimelineAddToModule';
-  __typename?: 'TimelineAddToModule';
+export type TimelineAddModulesInstruction = {
+  export type?: 'TimelineAddToModule';
+  __export typename?: 'TimelineAddToModule';
   moduleItems: GraphQLTimelineEntry[];
 };
 
-type TimelineTerminateTimelineInstruction = {
-  type?: 'TimelineTerminateTimeline';
-  __typename?: 'TimelineTerminateTimeline';
+export type TimelineTerminateTimelineInstruction = {
+  export type?: 'TimelineTerminateTimeline';
+  __export typename?: 'TimelineTerminateTimeline';
   direction: 'Top';
 };
-type GraphQLTwitterStatusNotFoundResponse = {
+export type GraphQLTwitterStatusNotFoundResponse = {
   errors: [
     {
       message: string; // "_Missing: No status found with that ID"
@@ -834,7 +834,7 @@ type GraphQLTwitterStatusNotFoundResponse = {
   ];
   data: Record<string, never>;
 };
-type TweetDetailResponse = {
+export type TweetDetailResponse = {
   errors?: unknown[];
   data: {
     threaded_conversation_with_injections_v2: {
@@ -842,7 +842,7 @@ type TweetDetailResponse = {
     };
   };
 };
-type TweetResultByRestIdResponse = {
+export type TweetResultByRestIdResponse = {
   guestToken?: string;
   errors?: unknown[];
   data: {
@@ -851,7 +851,7 @@ type TweetResultByRestIdResponse = {
     };
   };
 };
-type TweetResultsByRestIdsResponse = {
+export type TweetResultsByRestIdsResponse = {
   guestToken?: string;
   errors?: unknown[];
   data: {
@@ -860,7 +860,7 @@ type TweetResultsByRestIdsResponse = {
     }[];
   };
 };
-type TweetResultsByIdsResponse = {
+export type TweetResultsByIdsResponse = {
   guestToken?: string;
   errors?: unknown[];
   data: {
@@ -869,7 +869,7 @@ type TweetResultsByIdsResponse = {
     }[];
   };
 };
-type TweetResultByIdResponse = {
+export type TweetResultByIdResponse = {
   guestToken?: string;
   errors?: unknown[];
   data: {
@@ -879,18 +879,18 @@ type TweetResultByIdResponse = {
   };
 };
 
-type TweetStub = {
-  __typename: 'TweetUnavailable';
+export type TweetStub = {
+  __export typename: 'TweetUnavailable';
   reason: 'NsfwLoggedOut' | 'Protected' | 'Suspended' | 'Deleted';
 };
 
-interface GraphQLProcessBucket {
+export interface GraphQLProcessBucket {
   statuses: GraphQLTwitterStatus[];
   allStatuses: GraphQLTwitterStatus[];
   cursors: GraphQLTimelineCursor[];
 }
 
-interface AboutAccountQueryResponse {
+export interface AboutAccountQueryResponse {
   data?: {
     user_result_by_screen_name?: {
       result?: {
@@ -910,7 +910,7 @@ interface AboutAccountQueryResponse {
 }
 
 /** UserProfileAbout GraphQL (rest_id input); same about_profile shape as AboutAccountQuery */
-type UserProfileAboutByRestId = {
+export type UserProfileAboutByRestId = {
   rest_id?: string;
   result?: {
     about_profile?: {
@@ -925,14 +925,14 @@ type UserProfileAboutByRestId = {
     };
   };
 };
-interface UserProfileAboutResponse {
+export interface UserProfileAboutResponse {
   data?: {
     user_result_by_rest_id?: UserProfileAboutByRestId;
     user_rest_result_by_rest_id?: UserProfileAboutByRestId;
   };
 }
 
-type TwitterArticleEntity = {
+export type TwitterArticleEntity = {
   rest_id: string;
   id: string;
   title: string;
@@ -949,15 +949,15 @@ type TwitterArticleEntity = {
   };
 };
 
-type TwitterApiMedia = {
+export type TwitterApiMedia = {
   id: string;
   media_key: string;
   media_id: string;
   media_info: TwitterApiImage | TwitterApiVideo;
 };
 
-type TwitterApiImage = {
-  __typename: 'ApiImage';
+export type TwitterApiImage = {
+  __export typename: 'ApiImage';
   original_img_height: number;
   original_img_width: number;
   original_img_url: string;
@@ -969,9 +969,9 @@ type TwitterApiImage = {
   };
 };
 
-type TwitterApiVideo = {
-  __typename: 'ApiVideo' | 'ApiGif';
-  type: 'video' | 'animated_gif';
+export type TwitterApiVideo = {
+  __export typename: 'ApiVideo' | 'ApiGif';
+  export type: 'video' | 'animated_gif';
   id: string;
   id_str: string;
   ext_alt_text: string | null;
@@ -1002,18 +1002,18 @@ type TwitterApiVideo = {
     duration_millis: number;
     variants: {
       bitrate: number;
-      content_type: string;
+      content_export type: string;
       url: string;
     }[];
   };
 };
 
-type TwitterArticleContentState = {
+export type TwitterArticleContentState = {
   blocks: TwitterArticleContentBlock[];
   entityMap: TwitterArticleEntityMapEntry[];
 };
 
-type TwitterArticleContentBlock = {
+export type TwitterArticleContentBlock = {
   key: string;
   data: Record<string, unknown>;
   entityRanges: Array<{
@@ -1027,14 +1027,14 @@ type TwitterArticleContentBlock = {
     style: string; // e.g. "Bold", "Italic"
   }>;
   text: string;
-  type: string; // e.g. "header-one", "unstyled", "ordered-list-item", "atomic"
+  export type: string; // e.g. "header-one", "unstyled", "ordered-list-item", "atomic"
 };
 
-type TwitterArticleEntityMapEntry =
+export type TwitterArticleEntityMapEntry =
   | {
       key: string;
       value: {
-        type: 'MARKDOWN';
+        export type: 'MARKDOWN';
         mutability: 'Mutable';
         data: {
           entityKey: string;
@@ -1045,7 +1045,7 @@ type TwitterArticleEntityMapEntry =
   | {
       key: string;
       value: {
-        type: 'MEDIA';
+        export type: 'MEDIA';
         mutability: 'Immutable';
         data: {
           entityKey: string;
@@ -1060,7 +1060,7 @@ type TwitterArticleEntityMapEntry =
   | {
       key: string;
       value: {
-        type: 'TWEET';
+        export type: 'TWEET';
         mutability: 'Immutable';
         data: {
           tweetId: string;
@@ -1068,7 +1068,7 @@ type TwitterArticleEntityMapEntry =
       };
     };
 
-type TwitterRetweetersTimelineResponse = {
+export type TwitterRetweetersTimelineResponse = {
   data?: {
     retweeters_timeline?: {
       timeline?: {
@@ -1078,7 +1078,7 @@ type TwitterRetweetersTimelineResponse = {
   };
 };
 
-type TwitterSearchTimelineResponse = {
+export type TwitterSearchTimelineResponse = {
   data: {
     search_by_raw_query: {
       search_timeline: {
@@ -1090,11 +1090,11 @@ type TwitterSearchTimelineResponse = {
   };
 };
 
-type TwitterExplorePageResponse = {
+export type TwitterExplorePageResponse = {
   data?: {
     explore_page?: {
       body?: {
-        __typename?: string;
+        __export typename?: string;
         initialTimeline?: {
           id?: string;
           timeline?: {
@@ -1115,7 +1115,7 @@ type TwitterExplorePageResponse = {
   };
 };
 
-type TwitterGenericTimelineByIdResponse = {
+export type TwitterGenericTimelineByIdResponse = {
   data?: {
     timeline?: {
       timeline?: {
@@ -1125,11 +1125,11 @@ type TwitterGenericTimelineByIdResponse = {
   };
 };
 
-type TwitterUserTweetsResponse = {
+export type TwitterUserTweetsResponse = {
   data?: {
     user?: {
       result?: {
-        __typename?: string;
+        __export typename?: string;
         timeline?: {
           timeline?: {
             instructions?: TimelineInstruction[];
@@ -1142,12 +1142,12 @@ type TwitterUserTweetsResponse = {
 };
 
 /** ProfileTimeline (higher per-period rate limit than UserTweets) */
-type TwitterProfileTimelineResponse = {
+export type TwitterProfileTimelineResponse = {
   data?: {
     user_result_by_rest_id?: {
       rest_id?: string;
       result?: {
-        __typename?: string;
+        __export typename?: string;
         profile_timeline_v2?: {
           id?: string;
           timeline?: {
@@ -1201,8 +1201,8 @@ type TwitterProfileTimelineResponse = {
   };
 };
 
-type TimelineTrendRaw = {
-  __typename?: string;
+export type TimelineTrendRaw = {
+  __export typename?: string;
   name?: string;
   rank?: string;
   trend_metadata?: { domain_context?: string; url?: { url?: string } };
