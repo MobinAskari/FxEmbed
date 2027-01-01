@@ -4,6 +4,7 @@
  */
 
 import './vendor-refs.js'
+import './vendor-globals.js';
 export * from './transports/index.js';
 export * from './types/index.js';
 export * from './helpers/index.js';
